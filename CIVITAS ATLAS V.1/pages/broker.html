@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civitas Atlas — Broker Module</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/light.css" />
+    <link rel="stylesheet" href="../styles/dark.css" />
+  </head>
+  <body data-page="broker">
+    <div id="header-root"></div>
+
+    <div class="layout-main">
+      <main class="page-shell page-enter">
+        <header class="hero">
+          <h1 data-key="nav.broker"></h1>
+          <p class="muted" data-key="broker.intro"></p>
+        </header>
+
+        <div class="broker-grid">
+          <article class="card">
+            <div class="form-grid">
+              <div>
+                <label class="field-label" for="broker-value" data-key="broker.valueLabel"></label>
+                <input class="field-input" id="broker-value" type="number" min="0" step="1000" />
+              </div>
+              <div>
+                <label class="field-label" for="broker-rate" data-key="broker.rateLabel"></label>
+                <input class="field-input" id="broker-rate" type="number" min="0" max="100" step="0.01" />
+              </div>
+              <div>
+                <button type="button" class="btn-primary" id="broker-calc-btn" data-key="broker.calc"></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 class="section-title" data-key="broker.breakdown"></h2>
+            <div class="breakdown-row">
+              <span data-key="broker.brokerage"></span>
+              <strong id="out-brokerage">—</strong>
+            </div>
+            <div class="breakdown-row">
+              <span data-key="broker.gst"></span>
+              <strong id="out-gst">—</strong>
+            </div>
+            <div class="breakdown-row" style="border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.65rem">
+              <span data-key="broker.total"></span>
+              <strong id="out-total">—</strong>
+            </div>
+            <p class="broker-panel-footer" data-key="broker.panelFooter"></p>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <div id="drawer-root"></div>
+    <div id="footer-root"></div>
+
+    <script type="module">
+      import { initTheme } from "../utils/theme.js";
+      import { initLanguage } from "../utils/language.js";
+      import { initHeader } from "../components/header.js";
+      import { initFooter } from "../components/footer.js";
+      import { initDrawer } from "../components/drawer.js";
+      import { initBrokerCalculator } from "../utils/broker.js";
+
+      async function boot() {
+        await initTheme();
+        await initLanguage();
+        await initHeader();
+        await initFooter();
+        await initDrawer();
+        await initBrokerCalculator();
+      }
+
+      boot();
+    </script>
+  </body>
+</html>

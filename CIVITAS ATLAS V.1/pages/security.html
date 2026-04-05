@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civitas Atlas — Security Analysis</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/light.css" />
+    <link rel="stylesheet" href="../styles/dark.css" />
+  </head>
+  <body data-page="security">
+    <div id="header-root"></div>
+
+    <div class="layout-main">
+      <main class="page-shell page-enter">
+        <header class="hero">
+          <h1 data-key="nav.security"></h1>
+          <p class="muted" data-key="security.intro"></p>
+        </header>
+
+        <article class="card">
+          <ul class="checklist" id="security-checklist"></ul>
+
+          <div class="risk-panel">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap">
+              <span class="section-title" style="margin: 0" data-key="security.riskLabel"></span>
+              <span class="risk-score" id="risk-score">0%</span>
+            </div>
+            <div class="risk-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="risk-meter">
+              <div class="risk-meter__fill" id="risk-meter-fill"></div>
+            </div>
+            <p class="muted" style="margin: 0; font-size: 0.85rem" data-key="security.riskHint"></p>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <div id="drawer-root"></div>
+    <div id="footer-root"></div>
+
+    <script type="module">
+      import { initTheme } from "../utils/theme.js";
+      import { initLanguage, applyAll } from "../utils/language.js";
+      import { initHeader } from "../components/header.js";
+      import { initFooter } from "../components/footer.js";
+      import { initDrawer } from "../components/drawer.js";
+      import { getAssetBase } from "../utils/theme.js";
+      import { computeRiskScore } from "../utils/risk.js";
+
+      async function initSecurityChecklist() {
+        const base = getAssetBase();
+        const res = await fetch(`${base}/data/app.json`);
+        const app = await res.json();
+        const items = app.securityChecklist || [];
+        const root = document.getElementById("security-checklist");
+        const scoreEl = document.getElementById("risk-score");
+        const fillEl = document.getElementById("risk-meter-fill");
+        const meter = document.getElementById("risk-meter");
+        if (!root || !scoreEl || !fillEl || !meter) return;
+
+        const states = Object.fromEntries(items.map((i) => [i.id, null]));
+
+        root.innerHTML = items
+          .map(
+            (item) => `
+          <li class="checklist-item" data-item-id="${item.id}">
+            <span data-key="${item.labelKey}"></span>
+            <div class="toggle-group" role="group" aria-label="Answer">
+              <button type="button" class="toggle-btn" data-state="yes" data-item="${item.id}" aria-label="Yes">✔</button>
+              <button type="button" class="toggle-btn" data-state="no" data-item="${item.id}" aria-label="No">✖</button>
+            </div>
+          </li>
+        `
+          )
+          .join("");
+
+        applyAll();
+
+        function updateMeter() {
+          const total = items.length;
+          const yes = items.filter((i) => states[i.id] === "yes").length;
+          const score = computeRiskScore(yes, total);
+          scoreEl.textContent = `${score}%`;
+          fillEl.style.width = `${score}%`;
+          meter.setAttribute("aria-valuenow", String(score));
+        }
+
+        root.querySelectorAll(".toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-item");
+            const state = btn.getAttribute("data-state");
+            if (!id || (state !== "yes" && state !== "no")) return;
+            states[id] = state;
+
+            const row = root.querySelector(`[data-item-id="${id}"]`);
+            row?.querySelectorAll(".toggle-btn").forEach((b) => {
+              b.classList.toggle("is-selected", b === btn);
+            });
+
+            updateMeter();
+          });
+        });
+
+        updateMeter();
+      }
+
+      async function boot() {
+        await initTheme();
+        await initLanguage();
+        await initHeader();
+        await initFooter();
+        await initDrawer();
+        await initSecurityChecklist();
+      }
+
+      boot();
+    </script>
+  </body>
+</html>
