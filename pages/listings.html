@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civitas Atlas — Listings</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/light.css" />
+    <link rel="stylesheet" href="../styles/dark.css" />
+  </head>
+  <body data-page="listings">
+    <div id="header-root"></div>
+
+    <div class="layout-main">
+      <main class="page-shell page-enter">
+        <header class="hero">
+          <h1 data-key="nav.listings"></h1>
+          <p class="muted" data-key="listings.intro"></p>
+        </header>
+
+        <div class="listing-grid" id="listings-grid"></div>
+      </main>
+    </div>
+
+    <div id="drawer-root"></div>
+    <div id="footer-root"></div>
+
+    <script type="module">
+      import { initTheme } from "../utils/theme.js";
+      import { initLanguage, applyAll } from "../utils/language.js";
+      import { initHeader } from "../components/header.js";
+      import { initFooter } from "../components/footer.js";
+      import { initDrawer } from "../components/drawer.js";
+      import { getAssetBase } from "../utils/theme.js";
+
+      async function renderListings() {
+        const base = getAssetBase();
+        const res = await fetch(`${base}/data/app.json`);
+        const app = await res.json();
+        const grid = document.getElementById("listings-grid");
+        if (!grid) return;
+
+        grid.innerHTML = (app.listings || [])
+          .map(
+            (l) => `
+          <article class="listing-card">
+            <div class="listing-card__top">
+              <span class="listing-card__badge" data-key="listings.badge"></span>
+            </div>
+            <div class="listing-card__body">
+              <h2 class="listing-card__title">${l.title}</h2>
+              <p class="listing-card__meta">${l.tag || ""}</p>
+              <p class="listing-card__meta">${l.location}</p>
+              <p class="listing-card__meta">${l.area}</p>
+              <p class="listing-card__price">${l.priceDisplay}</p>
+              <span class="listing-card__cta" data-key="listings.cta"></span>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+
+        applyAll();
+      }
+
+      async function boot() {
+        await initTheme();
+        await initLanguage();
+        await initHeader();
+        await initFooter();
+        await initDrawer();
+        await renderListings();
+      }
+
+      boot();
+    </script>
+  </body>
+</html>

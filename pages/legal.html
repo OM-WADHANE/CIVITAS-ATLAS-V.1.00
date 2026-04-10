@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civitas Atlas — Legal Hub</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/light.css" />
+    <link rel="stylesheet" href="../styles/dark.css" />
+  </head>
+  <body data-page="legal">
+    <div id="header-root"></div>
+
+    <div class="layout-main">
+      <main class="page-shell page-enter">
+        <header class="hero">
+          <h1 data-key="nav.legal"></h1>
+          <p class="muted" data-key="legal.intro"></p>
+        </header>
+
+        <div class="grid-2">
+          <article class="card">
+            <h2 class="section-title" data-key="overview.purpose"></h2>
+            <p class="muted" data-key="overview.purposeText"></p>
+          </article>
+          <article class="card">
+            <h2 class="section-title" data-key="overview.mission"></h2>
+            <p class="muted" data-key="overview.missionText"></p>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <div id="drawer-root"></div>
+    <div id="footer-root"></div>
+
+    <script type="module">
+      import { initTheme } from "../utils/theme.js";
+      import { initLanguage } from "../utils/language.js";
+      import { initHeader } from "../components/header.js";
+      import { initFooter } from "../components/footer.js";
+      import { initDrawer } from "../components/drawer.js";
+
+      async function boot() {
+        await initTheme();
+        await initLanguage();
+        await initHeader();
+        await initFooter();
+        await initDrawer();
+      }
+
+      boot();
+    </script>
+  </body>
+</html>
