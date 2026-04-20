@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civitas Atlas — Land Records</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/light.css" />
+    <link rel="stylesheet" href="../styles/dark.css" />
+  </head>
+  <body data-page="land">
+    <div id="header-root"></div>
+
+    <div class="layout-main">
+      <main class="page-shell page-enter">
+        <header class="hero">
+          <h1 data-key="nav.land"></h1>
+          <p class="muted" data-key="land.intro"></p>
+        </header>
+
+        <article class="card">
+          <form class="form-grid cols-2" id="land-search-form" action="#" method="get">
+            <div>
+              <label class="field-label" for="survey" data-key="land.surveyLabel"></label>
+              <input
+                class="field-input"
+                id="survey"
+                name="survey"
+                type="text"
+                autocomplete="off"
+                data-key-placeholder="land.surveyPlaceholder"
+              />
+            </div>
+            <div>
+              <label class="field-label" for="district" data-key="land.districtLabel"></label>
+              <input
+                class="field-input"
+                id="district"
+                name="district"
+                type="text"
+                autocomplete="off"
+                data-key-placeholder="land.districtPlaceholder"
+              />
+            </div>
+            <div style="grid-column: 1 / -1">
+              <button type="submit" class="btn-primary" data-key="land.search"></button>
+            </div>
+          </form>
+          <p class="muted" style="margin-top: 1.25rem; font-size: 0.85rem">
+            <strong data-key="land.sourcesTitle"></strong>
+          </p>
+          <ul class="sources-list">
+            <li data-key="land.source1"></li>
+            <li data-key="land.source2"></li>
+            <li data-key="land.source3"></li>
+          </ul>
+          <p class="muted" style="margin-top: 1rem; font-size: 0.85rem" data-key="land.architecture"></p>
+        </article>
+      </main>
+    </div>
+
+    <div id="drawer-root"></div>
+    <div id="footer-root"></div>
+
+    <script type="module">
+      import { initTheme } from "../utils/theme.js";
+      import { initLanguage } from "../utils/language.js";
+      import { initHeader } from "../components/header.js";
+      import { initFooter } from "../components/footer.js";
+      import { initDrawer } from "../components/drawer.js";
+
+      document.getElementById("land-search-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+      });
+
+      async function boot() {
+        await initTheme();
+        await initLanguage();
+        await initHeader();
+        await initFooter();
+        await initDrawer();
+      }
+
+      boot();
+    </script>
+  </body>
+</html>
